@@ -1,4 +1,4 @@
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent = Math.max(2027, new Date().getFullYear());
 
 // Copy button on code blocks
 const toast = document.getElementById("toast");

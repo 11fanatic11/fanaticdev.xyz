@@ -7,7 +7,7 @@
   <meta name="description" content="11fanatic11: Minecraft Java mod developer and server owner. Fabric/NeoForge mods and Australian servers running the latest Minecraft Java.">
   <meta name="theme-color" content="#0a0710">
   <meta property="og:title" content="Fanatic | Minecraft Mods & Servers">
-  <meta property="og:description" content="Mods on Modrinth and Australian servers for the latest Minecraft Java.">
+  <meta property="og:description" content="Minecraft mods and Australian servers for the latest Minecraft Java.">
   <meta property="og:image" content="assets/logo-512.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/newyear.css">
 </head>
 <body>
   <header class="nav">
@@ -32,20 +33,24 @@
   </header>
 
   <main id="top">
-    <!-- 2K celebration (temporary): delete this <a> block and the "2K celebration" CSS/JS sections to remove it -->
-    <a class="celebrate" href="https://modrinth.com/mod/fanatics-pvp-club-party-manager" target="_blank" rel="noopener">
-      <span class="celebrate-confetti" aria-hidden="true"></span>
-      <img class="celebrate-logo" src="assets/mod-party-manager.webp" alt="Party Manager logo" width="64" height="64">
-      <span class="celebrate-big">2K</span>
-      <span class="celebrate-text"><b>Party Manager hit 2K downloads on Modrinth!</b> Thank you to everyone who's downloaded it.</span>
-      <span class="celebrate-cta">Get it ↗</span>
-    </a>
+    <!-- New Year 2027 (temporary): see newyear.css -->
+    <section class="ny-banner" aria-label="New Year 2027">
+      <p class="ny-kicker" data-ny-kicker>Happy New Year</p>
+      <p class="ny-year">2027</p>
+      <div class="ny-countdown" data-ny-countdown hidden>
+        <div><b data-ny-days>00</b><span>days</span></div>
+        <div><b data-ny-hours>00</b><span>hours</span></div>
+        <div><b data-ny-mins>00</b><span>mins</span></div>
+        <div><b data-ny-secs>00</b><span>secs</span></div>
+      </div>
+      <p class="ny-sub" data-ny-sub>Thanks for playing, and see you on the servers.</p>
+    </section>
 
     <section class="hero">
       <div class="hero-text">
         <p class="eyebrow">11fanatic11</p>
         <h1>Mods &amp; servers for the <span class="accent">latest</span> Minecraft Java.</h1>
-        <p class="lede">I build Fabric &amp; NeoForge mods and run my own servers, all hosted in Australia. Jump into one below or grab a mod off Modrinth.</p>
+        <p class="lede">I build Fabric &amp; NeoForge mods and run my own servers, all hosted in Australia. Jump into one below or grab one of my mods.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#servers">Play on my servers</a>
           <a class="btn btn-ghost" href="https://mods.fanaticdev.xyz">Browse mods</a>
@@ -54,7 +59,6 @@
         <ul class="hero-facts">
           <li><strong id="fact-servers">2</strong> servers</li>
           <li><strong id="fact-online">–</strong> players online</li>
-          <li><strong id="fact-downloads">2K</strong> mod downloads</li>
         </ul>
       </div>
       <div class="hero-art">
@@ -121,41 +125,11 @@
         </article>
       </div>
     </section>
-
-    <section id="mods" class="section">
-      <div class="section-head">
-        <h2>Mods</h2>
-        <p>Published on Modrinth. This list updates automatically when I release something new.</p>
-      </div>
-      <div class="mods" id="mods-list">
-        <!-- Fallback content; replaced by live Modrinth data in script.js -->
-        <article class="mod">
-          <img class="mod-icon" src="assets/mod-party-manager.webp" alt="" width="72" height="72">
-          <div class="mod-body">
-            <h3><a href="https://modrinth.com/mod/fanatics-pvp-club-party-manager" target="_blank" rel="noopener">Fanatic's PvP Club Party Manager</a></h3>
-            <p>Adds useful utilities for hosting parties on mcpvp.club, like vote kicks, polls, preset messages, easy hosting and a player blacklist.</p>
-            <div class="mod-tags"><span>Fabric</span><span>NeoForge</span><span>1.21.6 – 26.2</span></div>
-          </div>
-          <div class="mod-stats"><b>1,960</b><span>downloads</span></div>
-        </article>
-      </div>
-
-      <div class="mod-feature">
-        <img src="assets/mod-party-manager-gui.png" alt="Party Manager main menu showing Vote Kick, Polls, Preset Messages, Easy Hosting, Player Blacklist, Settings, Stats and Report buttons" width="400" height="588" loading="lazy">
-        <div>
-          <p class="eyebrow">Featured · <span class="celebrate-tag">2K downloads</span></p>
-          <h3>Party Manager</h3>
-          <p>Sick of toxic players in your parties? Let your party vote to kick them, then blacklist them so they can never rejoin, even when you start a new party.</p>
-          <p class="muted">Press <kbd>'</kbd> on mcpvp.club to open the menu. Rebind it in Options → Controls → Keybinds.</p>
-          <a class="btn btn-primary" href="https://modrinth.com/mod/fanatics-pvp-club-party-manager" target="_blank" rel="noopener">Download on Modrinth</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
     <img src="assets/favicon.png" alt="" width="28" height="28">
-    <p>© <span id="year">2026</span> 11fanatic11 · Made in Australia</p>
+    <p>© <span id="year">2027</span> 11fanatic11 · Made in Australia</p>
     <p><a class="footer-email" href="mailto:contact@fanaticdev.xyz">contact@fanaticdev.xyz</a></p>
     <p class="muted">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
   </footer>
@@ -163,5 +137,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
   <script src="/ext.js"></script>
+  <script src="/newyear.js"></script>
 </body>
 </html>
