@@ -93,6 +93,51 @@
   // ---------- countdown banner (home page only) ----------
   const box = document.querySelector("[data-ny-countdown]");
   if (!box) return;
+
+  // ---------- full screen ----------
+  const banner = document.querySelector(".ny-banner");
+  const button = banner.querySelector("[data-ny-full]");
+  let wakeLock;
+  let full = false;
+
+  // Keep the screen from dimming while the countdown is full screen
+  const stayAwake = async () => {
+    try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {}
+  };
+  const show = (on) => {
+    if (on === full) return;
+    full = on;
+    banner.classList.toggle("is-full", on);
+    document.documentElement.classList.toggle("ny-locked", on);
+    button.textContent = on ? "Exit full screen" : "Full screen";
+    // Only the full screen element is drawn, so the fireworks have to move inside it
+    const canvas = document.querySelector(".ny-fireworks");
+    if (canvas) (on ? banner : document.body).prepend(canvas);
+    if (on) stayAwake();
+    else wakeLock?.release().catch(() => {});
+  };
+
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    if (full) {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      show(false);
+      return;
+    }
+    show(true);
+    // Where this is missing (iPhone) or refused, the .is-full overlay still fills the window
+    try { await banner.requestFullscreen?.(); } catch {}
+  });
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) show(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") show(false);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (full && document.visibilityState === "visible") stayAwake();
+  });
+
   const kicker = document.querySelector("[data-ny-kicker]");
   const sub = document.querySelector("[data-ny-sub]");
   const unit = (name) => box.querySelector(`[data-ny-${name}]`);
